@@ -2,10 +2,10 @@ package com.mycompany.asetkita;
 
 import java.util.Scanner;
 
+
 public class AsetKita {
 
     public static void main(String[] args) {
-
         Scanner input = new Scanner(System.in);
         KelolaAset pengelola = new KelolaAset();
         int pilihan;
@@ -47,13 +47,9 @@ public class AsetKita {
                         System.out.print("Jenis Produksi  : ");
                         String jenis = input.nextLine();
 
-                        // Membuat objek AsetProduksi dan menyimpannya ke pengelola
                         AsetProduksi aset = new AsetProduksi(kode, nama, harga, kondisi, jenis);
                         pengelola.tambahAset(aset);
-
-                        // Menampilkan pesan sukses langsung di lapisan terminal
                         System.out.println("Aset berhasil ditambahkan!");
-
                     } catch (NumberFormatException e) {
                         System.out.println("Gagal: Harga perolehan harus berupa angka!");
                     } catch (IllegalArgumentException e) {

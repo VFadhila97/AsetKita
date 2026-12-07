@@ -1,5 +1,6 @@
 package com.mycompany.asetkita;
 
+
 public class AsetProduksi extends Aset {
 
     private String jenisProduksi;
@@ -22,14 +23,21 @@ public class AsetProduksi extends Aset {
         this.jenisProduksi = jenisProduksi.trim();
     }
 
+
     @Override
     public String getKategoriDetail() {
         return jenisProduksi;
     }
 
+
     @Override
     public void tampilkanInfo() {
         super.tampilkanInfo();
         System.out.println("Jenis Produksi : " + jenisProduksi);
+    }
+    
+    @Override
+    public String getJenisAset() {
+        return "Aset Produksi";
     }
 }

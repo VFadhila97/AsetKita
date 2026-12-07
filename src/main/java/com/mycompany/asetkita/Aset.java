@@ -16,6 +16,7 @@ public class Aset {
         setKondisi(kondisi);
     }
 
+
     public String getKodeAset() {
         return kodeAset;
     }
@@ -65,6 +66,10 @@ public class Aset {
     public String getKategoriDetail() {
         return "Aset Umum";
     }
+    
+    public String getJenisAset() {
+        return "Aset Umum";
+    }
 
 
     public void tampilkanInfo() {
@@ -74,7 +79,7 @@ public class Aset {
         System.out.println("Kondisi   : " + kondisi);
     }
 
-
+ 
     protected void validasiTeksTidakKosong(String nilai, String namaField) {
         if (nilai == null || nilai.trim().isEmpty()) {
             throw new IllegalArgumentException(namaField + " tidak boleh kosong.");

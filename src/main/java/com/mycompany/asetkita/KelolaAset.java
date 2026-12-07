@@ -7,9 +7,7 @@ public class KelolaAset {
 
     private final ArrayList<Aset> daftarAset;
 
-    /**
-     * Menginisialisasi wadah penyimpanan daftar aset kosong.
-     */
+
     public KelolaAset() {
         this.daftarAset = new ArrayList<>();
     }
@@ -37,6 +35,7 @@ public class KelolaAset {
         return daftarAset;
     }
 
+
     public double hitungTotalNilaiAset() {
         double total = 0.0;
         for (Aset aset : daftarAset) {
@@ -44,6 +43,7 @@ public class KelolaAset {
         }
         return total;
     }
+
 
     public boolean isKodeSudahAda(String kodeAset) {
         for (Aset aset : daftarAset) {
@@ -53,6 +53,7 @@ public class KelolaAset {
         }
         return false;
     }
+
 
     public void tampilkanAset() {
         if (daftarAset.isEmpty()) {
