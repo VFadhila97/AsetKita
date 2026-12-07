@@ -2,37 +2,34 @@ package com.mycompany.asetkita;
 
 public class AsetProduksi extends Aset {
 
-    // Atribut tambahan
     private String jenisProduksi;
 
-    // Constructor
-    public AsetProduksi(String kodeAset, String namaAset,
-                        double hargaPerolehan, String kondisi,
-                        String jenisProduksi) {
 
-        // Memanggil constructor dari superclass Aset
+    public AsetProduksi(String kodeAset, String namaAset, double hargaPerolehan,
+                        String kondisi, String jenisProduksi) {
         super(kodeAset, namaAset, hargaPerolehan, kondisi);
-
-        this.jenisProduksi = jenisProduksi;
+        setJenisProduksi(jenisProduksi);
     }
 
-    // Getter
+
     public String getJenisProduksi() {
         return jenisProduksi;
     }
 
-    // Setter
+
     public void setJenisProduksi(String jenisProduksi) {
-        this.jenisProduksi = jenisProduksi;
+        validasiTeksTidakKosong(jenisProduksi, "Jenis produksi");
+        this.jenisProduksi = jenisProduksi.trim();
     }
 
-    // Menampilkan informasi aset produksi
+    @Override
+    public String getKategoriDetail() {
+        return jenisProduksi;
+    }
+
     @Override
     public void tampilkanInfo() {
-
-        // Memanggil method dari superclass
         super.tampilkanInfo();
-
         System.out.println("Jenis Produksi : " + jenisProduksi);
     }
 }
