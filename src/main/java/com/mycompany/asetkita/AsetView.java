@@ -33,6 +33,7 @@ public class AsetView {
     private final ComboBox<String> comboKondisi;
     private final TextField inputKeterangan;
     private final Button tombolTambah;
+    private final Button tombolUpdate;
     private final Button tombolReset;
     private final Button tombolHapus;
     private final TableView<Aset> tabelAset;
@@ -74,9 +75,10 @@ public class AsetView {
         GridPane form = buatFormInput();
 
         tombolTambah = new Button("Tambah Aset");
+        tombolUpdate = new Button("Update Aset");
         tombolReset = new Button("Reset Form");
         tombolHapus = new Button("Hapus Aset Terpilih");
-        HBox panelTombol = new HBox(10, tombolTambah, tombolReset, tombolHapus);
+        HBox panelTombol = new HBox(10, tombolTambah, tombolUpdate, tombolReset, tombolHapus);
         panelTombol.setAlignment(Pos.CENTER);
 
         tabelAset = buatTabelAset();
@@ -152,15 +154,32 @@ public class AsetView {
         return tabel;
     }
 
-    // Mengosongkan seluruh input form dan mengembalikan pilihan ke default
+    // Mengisi form dengan data baris yang dipilih di tabel untuk diedit
+    public void isiFormDariAset(Aset aset) {
+        if (aset == null) {
+            return;
+        }
+        inputKode.setText(aset.getKodeAset());
+        inputKode.setDisable(true);
+        inputNama.setText(aset.getNamaAset());
+        comboKategori.setValue(aset.getKategori());
+        inputHarga.setText(String.format("%.0f", aset.getHarga()));
+        inputJumlah.setText(String.valueOf(aset.getJumlah()));
+        comboKondisi.setValue(aset.getKondisi());
+        inputKeterangan.setText("-".equals(aset.getKeterangan()) ? "" : aset.getKeterangan());
+    }
+
+    // Mengosongkan seluruh input form, membuka kunci kode, dan menghapus seleksi tabel
     public void bersihkanForm() {
         inputKode.clear();
+        inputKode.setDisable(false);
         inputNama.clear();
         comboKategori.setValue("Peralatan Produksi");
         inputHarga.clear();
         inputJumlah.clear();
         comboKondisi.setValue("Baik");
         inputKeterangan.clear();
+        tabelAset.getSelectionModel().clearSelection();
         inputKode.requestFocus();
     }
 
@@ -183,6 +202,7 @@ public class AsetView {
     public ComboBox<String> getComboKondisi() { return comboKondisi; }
     public TextField getInputKeterangan() { return inputKeterangan; }
     public Button getTombolTambah() { return tombolTambah; }
+    public Button getTombolUpdate() { return tombolUpdate; }
     public Button getTombolReset() { return tombolReset; }
     public Button getTombolHapus() { return tombolHapus; }
     public TableView<Aset> getTabelAset() { return tabelAset; }
