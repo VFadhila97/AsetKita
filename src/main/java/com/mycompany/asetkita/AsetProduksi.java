@@ -1,43 +1,17 @@
 package com.mycompany.asetkita;
 
-
+// Subclass dari Aset untuk kelompok peralatan produksi dan peralatan pendingin
 public class AsetProduksi extends Aset {
 
-    private String jenisProduksi;
-
-
-    public AsetProduksi(String kodeAset, String namaAset, double hargaPerolehan,
-                        String kondisi, String jenisProduksi) {
-        super(kodeAset, namaAset, hargaPerolehan, kondisi);
-        setJenisProduksi(jenisProduksi);
+    // Konstruktor yang meneruskan data ke superclass Aset menggunakan super()
+    public AsetProduksi(String kodeAset, String namaAset, String kategori,
+                        double harga, int jumlah, String kondisi, String keterangan) {
+        super(kodeAset, namaAset, kategori, harga, jumlah, kondisi, keterangan);
     }
 
-
-    public String getJenisProduksi() {
-        return jenisProduksi;
-    }
-
-
-    public void setJenisProduksi(String jenisProduksi) {
-        validasiTeksTidakKosong(jenisProduksi, "Jenis produksi");
-        this.jenisProduksi = jenisProduksi.trim();
-    }
-
-
+    // Override identitas kelompok aset secara polimorfik
     @Override
-    public String getKategoriDetail() {
-        return jenisProduksi;
-    }
-
-
-    @Override
-    public void tampilkanInfo() {
-        super.tampilkanInfo();
-        System.out.println("Jenis Produksi : " + jenisProduksi);
-    }
-    
-    @Override
-    public String getJenisAset() {
-        return "Aset Produksi";
+    public String getKelompokAset() {
+        return "Kelompok Produksi";
     }
 }

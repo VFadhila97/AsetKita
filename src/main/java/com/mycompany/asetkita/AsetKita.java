@@ -2,9 +2,10 @@ package com.mycompany.asetkita;
 
 import java.util.Scanner;
 
-
+// Kelas antarmuka berbasis terminal (CLI) sebagai fondasi awal aplikasi
 public class AsetKita {
 
+    // Menjalankan menu interaktif berbasis teks di terminal
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         KelolaAset pengelola = new KelolaAset();
@@ -32,26 +33,23 @@ public class AsetKita {
                 case 1:
                     System.out.println("\n=== TAMBAH DATA ASET ===");
                     try {
-                        System.out.print("Kode Aset       : ");
+                        System.out.print("Kode Aset  : ");
                         String kode = input.nextLine();
 
-                        System.out.print("Nama Aset       : ");
+                        System.out.print("Nama Aset  : ");
                         String nama = input.nextLine();
 
-                        System.out.print("Harga Perolehan : ");
+                        System.out.print("Harga      : ");
                         double harga = Double.parseDouble(input.nextLine().trim());
 
-                        System.out.print("Kondisi Aset    : ");
+                        System.out.print("Kondisi    : ");
                         String kondisi = input.nextLine();
 
-                        System.out.print("Jenis Produksi  : ");
-                        String jenis = input.nextLine();
-
-                        AsetProduksi aset = new AsetProduksi(kode, nama, harga, kondisi, jenis);
+                        AsetProduksi aset = new AsetProduksi(kode, nama, "Peralatan Produksi", harga, 1, kondisi, "-");
                         pengelola.tambahAset(aset);
                         System.out.println("Aset berhasil ditambahkan!");
                     } catch (NumberFormatException e) {
-                        System.out.println("Gagal: Harga perolehan harus berupa angka!");
+                        System.out.println("Gagal: Harga harus berupa angka!");
                     } catch (IllegalArgumentException e) {
                         System.out.println("Gagal: " + e.getMessage());
                     }

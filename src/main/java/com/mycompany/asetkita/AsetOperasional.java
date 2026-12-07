@@ -1,44 +1,17 @@
 package com.mycompany.asetkita;
 
-
+// Subclass dari Aset untuk kelompok furnitur, elektronik/IT, kebersihan, dan kendaraan
 public class AsetOperasional extends Aset {
 
-    private String jenisOperasional;
-
-
-    public AsetOperasional(String kodeAset, String namaAset, double hargaPerolehan,
-                           String kondisi, String jenisOperasional) {
-        super(kodeAset, namaAset, hargaPerolehan, kondisi);
-        setJenisOperasional(jenisOperasional);
+    // Konstruktor yang meneruskan data ke superclass Aset menggunakan super()
+    public AsetOperasional(String kodeAset, String namaAset, String kategori,
+                           double harga, int jumlah, String kondisi, String keterangan) {
+        super(kodeAset, namaAset, kategori, harga, jumlah, kondisi, keterangan);
     }
 
-
-    public String getJenisOperasional() {
-        return jenisOperasional;
-    }
-
-
-    public void setJenisOperasional(String jenisOperasional) {
-        validasiTeksTidakKosong(jenisOperasional, "Jenis operasional");
-        this.jenisOperasional = jenisOperasional.trim();
-    }
-
-
+    // Override identitas kelompok aset secara polimorfik
     @Override
-    public String getJenisAset() {
-        return "Aset Operasional";
-    }
-
-
-    @Override
-    public String getKategoriDetail() {
-        return jenisOperasional;
-    }
-
-
-    @Override
-    public void tampilkanInfo() {
-        super.tampilkanInfo();
-        System.out.println("Jenis Operasional : " + jenisOperasional);
+    public String getKelompokAset() {
+        return "Kelompok Operasional";
     }
 }
