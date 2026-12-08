@@ -7,8 +7,8 @@ import javafx.stage.Stage;
 // Kelas utama JavaFX yang merakit View dan Controller ke dalam jendela aplikasi
 public class AsetKitaGUI extends Application {
 
-    private static final int LEBAR_JENDELA = 820;
-    private static final int TINGGI_JENDELA = 640;
+    private static final int LEBAR_JENDELA = 860;
+    private static final int TINGGI_JENDELA = 700;
 
     // Menginisialisasi objek AsetView, AsetController, dan menampilkan Stage
     @Override
