@@ -104,4 +104,11 @@ public class KelolaAsetTest {
             controller.prosesTambahAset("AST007", "Printer Struk", "Perangkat Elektronik dan IT", "bukan_angka", "1", "Baik", "-");
         });
     }
+    
+    // Menguji normalisasi otomatis kode aset huruf kecil menjadi huruf kapital
+    @Test
+    void testNormalisasiKodeAsetHurufKapital() {
+        controller.prosesTambahAset("ast007", "Timbangan Digital", "Peralatan Produksi", "350000", "1", "Baik", "-");
+        assertEquals("AST007", pengelola.getDaftarAset().get(0).getKodeAset());
+    }
 }

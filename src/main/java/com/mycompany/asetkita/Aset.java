@@ -26,11 +26,11 @@ public class Aset {
         setKeterangan(keterangan);
     }
 
-    // Getter dan Setter Kode Aset (validasi tidak boleh kosong)
+    /// Getter dan Setter Kode Aset (validasi tidak boleh kosong & normalisasi huruf kapital)
     public String getKodeAset() { return kodeAset; }
     public void setKodeAset(String kodeAset) {
         validasiTeksTidakKosong(kodeAset, "Kode aset");
-        this.kodeAset = kodeAset.trim();
+        this.kodeAset = kodeAset.trim().toUpperCase();
     }
 
     // Getter dan Setter Nama Aset (validasi tidak boleh kosong)
